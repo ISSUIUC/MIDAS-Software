@@ -414,7 +414,8 @@ MCommandExecutionResult fsm_help(){
     Serial.println("FSM Threshold Configuration:");
     Serial.println("\tfsm threshold CRUISE_LOCKOUT_EN [OPTIONAL bool] - get current cruise lockout status or queue new value");
     Serial.println("\tfsm threshold MAIN_ALT [OPTIONAL float] - get current main deploy altitude (m) or queue new value");
-    Serial.println("\tfsm threshold PYRO_FIRE_T [OPTIONAL float] - get current pyro firing time (ms) or set new value");
+    Serial.println("\tfsm threshold PYRO_FIRE_T [OPTIONAL float] - get current pyro firing time (ms) or queue new value");
+    Serial.println("\tfsm threshold APOG_LAUNCH_T_GT [OPTIONAL float] - get current apogee lockout timer (ms) or queue new value");
 
     Serial.println("FSM Channel Configuration:");
     Serial.println("\tfsm [A/B/C/D] ENABLE [OPTIONAL bool] - get current channel enable status or queue new value");
