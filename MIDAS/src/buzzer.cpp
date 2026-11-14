@@ -136,6 +136,12 @@ Sound free_bird[FREE_BIRD_LENGTH] = {d4_eight2, rest, g4_eight2, rest, d4_eight2
     f_nat_4_quart2, rest, d4_eight2, rest, f_nat_4_eight2, rest, somethingdiv2, rest, f_nat_4_eight2, rest, d4_eight2, rest, somethingdiv2, somethingdiv2, 
 };
 
+/**
+ * @brief Linus and Lucy (Charlie Brown theme), to be played for Snoopy launch
+ */
+
+Sound linus_and_lucy[LINUS_AND_LUCY_LENGTH] = {Sound{415, static_cast<uint8_t>(255)}, Sound{415, static_cast<uint8_t>(65)}, Sound{466, static_cast<uint8_t>(160)}, Sound{523, static_cast<uint8_t>(255)}, Sound{523, static_cast<uint8_t>(65)}, Sound{523, static_cast<uint8_t>(160)}, Sound{466, static_cast<uint8_t>(160)}, Sound{415, static_cast<uint8_t>(255)}, Sound{415, static_cast<uint8_t>(65)}, Sound{466, static_cast<uint8_t>(255)}, Sound{466, static_cast<uint8_t>(225)}, Sound{415, static_cast<uint8_t>(255)}, Sound{415, static_cast<uint8_t>(255)}, Sound{415, static_cast<uint8_t>(130)}, Sound{415, static_cast<uint8_t>(255)}, Sound{415, static_cast<uint8_t>(65)}, Sound{466, static_cast<uint8_t>(160)}, Sound{523, static_cast<uint8_t>(255)}, Sound{523, static_cast<uint8_t>(65)}, Sound{523, static_cast<uint8_t>(255)}, Sound{523, static_cast<uint8_t>(245)}};
+
 // rest of the song
 // rest, f_nat_4_quart2, rest, d4_eight2, somethingdiv2, somethingdiv2, rest, rest, rest, high, high, low, low, rest, high, high, low, low, rest, high, high, low, low
 

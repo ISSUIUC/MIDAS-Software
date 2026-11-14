@@ -1,7 +1,9 @@
 from mido import MidiFile
 
-FILE_NAME = "heyjude.mid"
+FILE_NAME = "linus+lucy.mid"
 # you can set this to be whatever midi file you want
+SPEED_FACTOR = 3/2
+
 
 mid = MidiFile(f"midi-files/{FILE_NAME}") 
 # for i in range(1, 5):
@@ -22,7 +24,7 @@ for msg in track:
 
 
 notes = [thing[0] for thing in notes_and_times]
-times = [(thing[1]) for thing in notes_and_times]
+times = [(thing[1] / SPEED_FACTOR) for thing in notes_and_times]
 
 # for i, note, time in enumerate(notes_and_times):
 
@@ -51,7 +53,7 @@ notes_final = "{"
 
 for note, duration in zip(new_notes, new_times):
     notes_final += "Sound{" + str(round(note)) + ", static_cast<uint8_t>(" + str(round(duration)) + ")}, "
-notes_final = notes_final[:-2] + "}"
+notes_final = notes_final[:-2] + "};"
 
 print(notes_final)
 print(f"Length of sound: {len(new_notes)}")

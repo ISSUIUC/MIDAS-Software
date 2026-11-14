@@ -44,6 +44,7 @@ public:
 
 #define FREE_BIRD_LENGTH 48
 #define JAMES_BOND_LENGTH 27
+#define LINUS_AND_LUCY_LENGTH 21
 #define WARN_TONE_LENGTH 1
 #define LAND_TONE_LENGTH 11
 
@@ -52,6 +53,7 @@ public:
 
 extern Sound free_bird[FREE_BIRD_LENGTH];
 extern Sound james_bond[JAMES_BOND_LENGTH];
+extern Sound linus_and_lucy[LINUS_AND_LUCY_LENGTH];
 extern Sound warn_tone[WARN_TONE_LENGTH];
 extern Sound land_tone[LAND_TONE_LENGTH];
 
