@@ -3,6 +3,8 @@
 
 #include<Arduino.h>
 #include<SPI.h>
+#include<Ethernet.h>
+
 #include"FreeRTOS.h"
 #include"E22.h"
 #include"duo_pins.h"
