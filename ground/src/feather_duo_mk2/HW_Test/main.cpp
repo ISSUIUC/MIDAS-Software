@@ -1,17 +1,15 @@
 // insert hardware test code here
 // just copied main.cpp as a placeholder
 
-#include<Arduino.h>
-#include<SPI.h>
-#include<Ethernet.h>
-
-#include"FreeRTOS.h"
-#include"E22.h"
-#include"duo_pins.h"
-#include"Packet.h"
-#include"Output.h"
-#include"Command.h"
-#include"Queue.h"
+#include <Arduino.h>
+#include <SPI.h>
+#include "FreeRTOS.h"
+#include <E22.h>
+#include "duo_pins.h"
+#include "Packet.h"
+#include "Output.h"
+#include "Command.h"
+#include "Queue.h"
 #include "midas_shell_commands.h"
 #include "esp_eeprom.h"
 #include "duo.h"
