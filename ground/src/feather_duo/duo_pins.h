@@ -25,14 +25,6 @@ namespace Pins {
     static constexpr uint8_t E22_TXEN_1 = 26; 
     static constexpr uint8_t E22_DIO3_1 = 33; 
     static constexpr uint8_t E22_DIO2_1 = 34; 
-    static constexpr uint8_t ETH_SPI_MISO = 37;
-    static constexpr uint8_t ETH_SPI_SCK = 38;
-    static constexpr uint8_t ETH_SPI_MOSI = 39;
-    static constexpr uint8_t ETH_CS = 40;
-    static constexpr uint8_t ETH_RESET = 41;
-    static constexpr uint8_t ETH_INT = 42;
-
-    //FIX
     static constexpr uint8_t E22_DIO2_0 = 42; 
     static constexpr uint8_t E22_DIO3_0 = 45; 
     static constexpr uint8_t E22_RESET_1 = 47; 
