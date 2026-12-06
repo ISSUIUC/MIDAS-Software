@@ -1,7 +1,7 @@
 # pragma once
 
-#include "errors.h"
-#include "sensor_data.h"
+#include "../errors.h"
+#include "../sensor_data.h"
 // #include "rocket_state.h"
 // #include "esp_eeprom.h"
 // #include "buzzer.h"

@@ -1,0 +1,11 @@
+/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/CMakeFiles/new-silsim.dir
+/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/CMakeFiles/edit_cache.dir
+/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-build/CMakeFiles/freertos_kernel.dir
+/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-build/CMakeFiles/edit_cache.dir
+/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-build/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-build/include/CMakeFiles/edit_cache.dir
+/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-build/include/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-build/portable/CMakeFiles/freertos_kernel_port.dir
+/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-build/portable/CMakeFiles/edit_cache.dir
+/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-build/portable/CMakeFiles/rebuild_cache.dir

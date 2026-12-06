@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

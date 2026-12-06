@@ -1,25 +1,249 @@
 #include "simulated_sensors.h"
+#include "systems.h" // We need that
 #include <exception>
 #include <iostream>
 
+// idk copy the old silsim main or something
+// need to start threads in systems.cpp
 
 
-int main() {
-    try {
-        IMUSensor imu;
 
-        const ErrorCode result = imu.init();
 
-        if (result != ErrorCode::NoError) {
-            std::cerr << "failed imu initialition\n";
-            return 1;
-        }
 
-        const IMU reading = imu.read();
-    std::cout << "high-g: " << reading.highg_acceleration.ax << ", " << reading.highg_acceleration.ay << ", " << reading.highg_acceleration.az << '\n';
 
-    }  catch (const std::exception& error) {
-        std::cerr << "failed: " << error.what() << '\n';
-        return 1;
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// int main() {
+//     try {
+//         IMUSensor imu;
+
+//         const ErrorCode result = imu.init();
+
+//         if (result != ErrorCode::NoError) {
+//             std::cerr << "failed imu initialition\n";
+//             return 1;
+//         }
+
+//         const IMU reading = imu.read();
+//     std::cout << "high-g: " << reading.highg_acceleration.ax << ", " << reading.highg_acceleration.ay << ", " << reading.highg_acceleration.az << '\n';
+
+//     }  catch (const std::exception& error) {
+//         std::cerr << "failed: " << error.what() << '\n';
+//         return 1;
+//     }
+// }

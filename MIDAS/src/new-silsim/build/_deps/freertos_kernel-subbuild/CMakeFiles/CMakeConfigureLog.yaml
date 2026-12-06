@@ -1,0 +1,92 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:16 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/usr/games/"
+      - "/usr/local/games/"
+      - "/usr/lib/wsl/lib/"
+      - "/usr/lib/linux-tools/6.18.54.1-microsoft-standard-WSL2/bin/"
+      - "/mnt/c/Windows/system32/"
+      - "/mnt/c/Windows/"
+      - "/mnt/c/Windows/System32/Wbem/"
+      - "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/"
+      - "/mnt/c/Windows/System32/OpenSSH/"
+      - "/mnt/c/Program Files/Git/cmd/"
+      - "/mnt/c/Program Files/Tailscale/"
+      - "/mnt/c/Program Files/WSL/"
+      - "/mnt/c/msys64/ucrt64/bin/"
+      - "/mnt/c/Users/lover/AppData/Local/Programs/Python/Python314/Scripts/"
+      - "/mnt/c/Users/lover/AppData/Local/Programs/Python/Python314/"
+      - "/mnt/c/Users/lover/AppData/Local/Programs/Python/Launcher/"
+      - "/mnt/c/Users/lover/AppData/Local/Microsoft/WindowsApps/"
+      - "/mnt/c/Users/lover/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "/mnt/c/Users/lover/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "/mnt/c/Users/lover/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "/snap/bin/"
+    searched_directories:
+      - "/usr/local/sbin/uname"
+      - "/usr/local/bin/uname"
+      - "/usr/sbin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/usr/lib/wsl/lib"
+        - "/usr/lib/linux-tools/6.18.54.1-microsoft-standard-WSL2/bin"
+        - "/mnt/c/Windows/system32"
+        - "/mnt/c/Windows"
+        - "/mnt/c/Windows/System32/Wbem"
+        - "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/"
+        - "/mnt/c/Windows/System32/OpenSSH/"
+        - "/mnt/c/Windows/system32"
+        - "/mnt/c/Program Files/Git/cmd"
+        - "/mnt/c/Program Files/Tailscale/"
+        - "/mnt/c/Program Files/WSL/"
+        - "/mnt/c/msys64/ucrt64/bin"
+        - "/mnt/c/Users/lover/AppData/Local/Programs/Python/Python314/Scripts/"
+        - "/mnt/c/Users/lover/AppData/Local/Programs/Python/Python314/"
+        - "/mnt/c/Users/lover/AppData/Local/Programs/Python/Launcher/"
+        - "/mnt/c/Users/lover/AppData/Local/Microsoft/WindowsApps"
+        - "/mnt/c/Users/lover/AppData/Local/Programs/Microsoft VS Code/bin"
+        - "/mnt/c/Users/lover/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim"
+        - "/mnt/c/Users/lover/AppData/Local/Programs/DockerDesktop/resources/bin"
+        - "/snap/bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:16 (project)"
+    message: |
+      The system is: Linux - 6.18.54.1-microsoft-standard-WSL2 - x86_64
+...

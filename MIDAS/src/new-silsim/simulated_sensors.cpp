@@ -1,6 +1,7 @@
 #include "simulated_sensors.h"
 #include <sstream>
 #include <utility>
+#include "FreeRTOS.h"
 
 using namespace std;
 // TODO DESTRUCTOR FOR sensor_file_objects unordered map elements that are on heap
@@ -72,7 +73,7 @@ void silsim_init(string sensor_name) {
 }
 
 //needa make it map correctly
-map<string, double> silsim_read(string sensor_name, uint64_t timestamp_ms) {
+map<string, double> silsim_read(string sensor_name, unsigned long timestamp_ms) {
     // assume sensor_name is appropriate to pull from an existing csv
     // get current time_stamp
     // use csv from corresponding sensor
@@ -84,6 +85,7 @@ map<string, double> silsim_read(string sensor_name, uint64_t timestamp_ms) {
 
     // int timestamp = pdTICKS_TO_MS(xTaskGetTickCount()); // get the current time
     // maybe wrong? Probably okay
+
 
     // stringstream ss;
     if (!sensor_file.is_open()) {

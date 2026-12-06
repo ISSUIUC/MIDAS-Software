@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/cmake_install.cmake",
+		"/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-build/cmake_install.cmake",
+		"/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-build/include/cmake_install.cmake",
+		"/mnt/c/Users/lover/ISS/MIDAS-Software/MIDAS/src/new-silsim/build/_deps/freertos_kernel-build/portable/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -1,4 +1,4 @@
-#include "simulated_sensors.h"
+#include "../simulated_sensors.h"
 
 ErrorCode IMUSensor::init() {
     silsim_init("imu");
