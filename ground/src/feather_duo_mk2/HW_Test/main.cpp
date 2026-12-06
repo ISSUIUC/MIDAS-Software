@@ -4,7 +4,8 @@
 #include <Arduino.h>
 #include <SPI.h>
 #include "FreeRTOS.h"
-#include <E22.h>
+// #include <E22.h>
+#include <RadioLib.h>
 #include "duo_pins.h"
 #include "Packet.h"
 #include "Output.h"

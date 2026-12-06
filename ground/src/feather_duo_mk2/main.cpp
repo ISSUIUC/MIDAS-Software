@@ -1,7 +1,8 @@
 #include<Arduino.h>
 #include<SPI.h>
 #include"FreeRTOS.h"
-#include"E22.h"
+// #include "E22.h"
+#include <RadioLib.h>
 #include"duo_pins.h"
 #include"Packet.h"
 #include"Output.h"
@@ -25,8 +26,23 @@ bool init_radio(SX1268& radio, uint32_t frequency) {
     return true;
 }
 
+bool init_radio(LR2021&radio, uint32_t frequency) {
+    ConfigLoRa_t config{};
+    config.frequency = frequency / 1000;
+    config.bandwidth = RADIOLIB_UNIT_KILO(250);
+    config.spreadingFactor = 8;
+    config.codingRate = 8;
+    config.power = 22;
+
+    return radio.begin(config) == RADIOLIB_ERR_NONE;
+}
+
 void Radio_Rx_Thread(void * arg) {
-    RadioConfig* cfg = (RadioConfig*)arg;
+    try{
+        e22RadioConfig* cfg (e22RadioConfig*)arg;
+    } catch(){
+        loraRadioConfig* cfg (loraRadioConfig*)arg;
+    }
     bool led_state = false;
     bool reset_state = false;
     bool initial_ack_flag = true;
@@ -150,18 +166,23 @@ void setup() {
 
     DuoSystems systems;
     
-    SPIClass SPI0(HSPI);
-    SPIClass SPI1(FSPI);
-    SX1268 Radio0(SPI0, Pins::E22_CS_0, Pins::E22_BUSY_0, Pins::E22_DIO1_0, Pins::E22_RXEN_0, Pins::E22_TXEN_0, Pins::E22_RESET_0);
-    SX1268 Radio1(SPI1, Pins::E22_CS_1, Pins::E22_BUSY_1, Pins::E22_DIO1_1, Pins::E22_RXEN_1, Pins::E22_TXEN_1, Pins::E22_RESET_1);
+    SPIClass e22SPI(HSPI);
+    SPIClass loraSPI(FSPI);
+
+    e22SPI.begin(Pins::E22_SPI_SCK, Pins::E22_SPI_MISO, Pins::E22_SPI_MOSI);
+    loraSPI.begin(Pins::LORA_SPI_SCK, Pins::LORA_SPI_MISO, Pins::LORA_SPI_MOSI);
+
+    Module e22Module(Pins::E22_CS, Pins::E22_DIO1, Pins::E22_RESET, Pins::E22_BUSY, e22SPI);
+    Module loraModule(Pins::LORA_CS, Pins::LORA_GPIO9, Pins::LORA_nRSTD, Pins::LORA_BUSY, loraSPI);
+    
     pinMode(Pins::LED_BLUE, OUTPUT);
     pinMode(Pins::LED_GREEN, OUTPUT);
     pinMode(Pins::LED_ORANGE, OUTPUT);
     pinMode(Pins::LED_RED, OUTPUT);
     digitalWrite(Pins::LED_RED, LOW);
 
-    SPI0.begin(Pins::SPI_SCK_0, Pins::SPI_MISO_0, Pins::SPI_MOSI_0);
-    SPI1.begin(Pins::SPI_SCK_1, Pins::SPI_MISO_1, Pins::SPI_MOSI_1);
+    SX1268 Radio0(&e22Module);
+    LR2021 Radio1(&loraModule);
 
     if(!systems.eeprom.init()) {
         digitalWrite(Pins::LED_RED, HIGH);
@@ -185,7 +206,7 @@ void setup() {
     Serial.println(json_init_success);
     digitalWrite(Pins::LED_GREEN, HIGH);
 
-    RadioConfig radio0_cfg{
+    e22RadioConfig radio0_cfg{
         .radio=&Radio0,
         .cmd_queue=&radio0_cmds,
         .frequency=systems.eeprom.data.frequency[0],
@@ -195,7 +216,7 @@ void setup() {
         .indicator_led=Pins::LED_ORANGE,
     };
 
-    RadioConfig radio1_cfg{
+    loraRadioConfig radio1_cfg{
         .radio=&Radio1,
         .cmd_queue=&radio1_cmds,
         .frequency=systems.eeprom.data.frequency[1],
@@ -205,11 +226,11 @@ void setup() {
         .indicator_led=Pins::LED_BLUE,
     };
 
-    systems.cfg[0] = radio0_cfg;
-    systems.cfg[1] = radio1_cfg;
+    systems.e22cfg = radio0_cfg;
+    systems.loracfg = radio1_cfg;
 
-    xTaskCreatePinnedToCore(Radio_Rx_Thread, "Radio0_thread", 8192, &systems.cfg[0], 0, nullptr, 1);
-    xTaskCreatePinnedToCore(Radio_Rx_Thread, "Radio1_thread", 8192, &systems.cfg[1], 0, nullptr, 1);
+    xTaskCreatePinnedToCore(Radio_Rx_Thread, "Radio0_thread", 8192, &systems.e22cfg, 0, nullptr, 1);
+    xTaskCreatePinnedToCore(Radio_Rx_Thread, "Radio1_thread", 8192, &systems.loracfg, 0, nullptr, 1);
     xTaskCreatePinnedToCore(Shell_Thread, "Shell_thread", 8192, &systems, 0, nullptr, 1);
     while(true) {
         delay(10000);
