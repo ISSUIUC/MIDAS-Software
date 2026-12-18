@@ -2,6 +2,7 @@
 
 #include<Arduino.h>
 #include"E22.h"
+#include <RadioLib.h>
 #include"Command.h"
 #include"Queue.h"
 #include "midas_shell.h"
@@ -11,7 +12,8 @@
 
 struct RadioConfig
 {
-    SX1268 * radio;
+    void* radio;
+    bool is_LR2021;
     Queue<TelemetryCommand>* cmd_queue;
     uint32_t frequency;
     uint32_t desired_frequency;
@@ -23,6 +25,7 @@ struct RadioConfig
 struct DuoSystems
 {
     RadioConfig cfg[2];
+    ConfigLoRa_t lora_config;
     EEPROMController eeprom;
     MShell* shell;
 };
