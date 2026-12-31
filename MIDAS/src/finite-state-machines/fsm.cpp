@@ -319,11 +319,11 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
             // Simple: If we hit the main threshold, deploy main.
             // Make sure to respect the MAIN_LOCKOUT_T rule.
 
-            if(state_estimate.altitude <= config.thresholds.main_alt && (current_time - time_entered_cur_state) > fsms_main_lockout_t) {
+            if(kalman_state.altitude <= config.thresholds.main_alt && (current_time - time_entered_cur_state) > fsms_main_lockout_t) {
                 time_entered_cur_state = current_time;
                 state = FSMState::STATE_MAIN;
             }
-            break;
+            break; // kf position in meters
 
         case FSMState::STATE_MAIN: {
             bool landed_speed = (abs(kalman_state.vertical_speed) <= fsms_landed_detect_spd); // kf_data_velocity.get_vertical_speed() is always signed  
