@@ -143,7 +143,6 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
     CommandFlags& commands = fsm_data.commands;
     const StateEstimate& state_estimate = fsm_data.state_estimate;
     const FSMConfiguration& config = fsm_data.fsm_config;
-    const KalmanData& kf_data = fsm_data.kf_data;
 
     switch(state) {
         case FSMState::STATE_SAFE:
@@ -269,7 +268,7 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
             bool apog_detect_low_speed = (state_estimate.vertical_speed <= fsms_apogee_detect_spd);
 
             // Condition 2: Cruise lockout
-            bool apog_detect_cruise_lockout = (!config.thresholds.cruise_lockout_en || kf_data.velocity.vx <= fsms_cruise_lockout_spd);
+            bool apog_detect_cruise_lockout = (!config.thresholds.cruise_lockout_en || state_estimate.vertical_speed <= fsms_cruise_lockout_spd);
             // Note: This evaluates to TRUE (no lockout) if the lockout is disabled, OR if the condition is met
 
             // Condition 3: Enough time has passed since launch

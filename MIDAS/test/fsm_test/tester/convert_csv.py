@@ -71,7 +71,6 @@ class MidasFormat(FlightFormat):
         "gps_fix_type": "gps.fix_type",
     }
 
-    # FSM state at which output starts; that moment becomes timestamp 0
     FSM_COLUMN = ".fsm"
     START_STATE = 3
 
@@ -89,7 +88,6 @@ class MidasFormat(FlightFormat):
                     continue
                 start_ms = int(row["timestamp_ms"])
             values = {out: row[col] for out, col in self.COLUMNS.items()}
-            # skip rows where a sensor has no reading (can happen at the end of a log)
             if not all(values.values()):
                 continue
             values["timestamp_ms"] = str(int(values["timestamp_ms"]) - start_ms)

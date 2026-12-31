@@ -7,7 +7,7 @@
 #include "fsm.h"
 
 struct SimConfig {
-    FSMState initial_state = STATE_ARMED;
+    FSMState initial_state = STATE_BOOST;
     FSMConfiguration fsm_config = {};
 };
 
