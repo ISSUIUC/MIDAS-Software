@@ -155,7 +155,7 @@ int main(int argc, char** argv) {
     state_data.current_motor = 0;
 
     CommandFlags commands = {};
-    KalmanData kf_data = {};
+    KalmanData kf_data= {};
     PyroEvalState pyro_state = {};
     FSMState prev_state = sim.initial_state;
 
@@ -230,11 +230,14 @@ int main(int argc, char** argv) {
         StateEstimate estimate(b_altitude_m, accel_x_g, 0.0, kf_data.velocity.vx);
         // StateEstimate estimate(kf_data.position.px, accel_x_g, 0.0, kf_data.velocity.vx);
 
+
+        KalmanStateEstimate kalman_state(kf_data.position.px,kf_data.velocity.vx);
+        
         FSMTickData tick_data = {
             .cur_state = state_data,
             .commands = commands,
             .state_estimate = estimate,
-            .kf_data = kf_data,
+            .kalman_state = kalman_state,
             .fsm_config = sim.fsm_config,
             .cur_time = (double)timestamp_ms
         };
@@ -258,7 +261,7 @@ int main(int argc, char** argv) {
 
         // cruise lockout: enabled in config AND vx exceeds threshold
         bool cruise_lockout = sim.fsm_config.thresholds.cruise_lockout_en &&
-                              (kf_data.velocity.vx > fsms_cruise_lockout_spd);
+                              (kalman_state.vertical_speed  > fsms_cruise_lockout_spd);
 
         // write line
         fprintf(out_fp, "%d,%d,%.6f,%.3f,%.4f,%.4f,%.4f,%d",

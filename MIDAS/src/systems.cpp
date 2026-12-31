@@ -375,20 +375,24 @@ DECLARE_THREAD(fsm, RocketSystems *arg)
     
     double last_time_err_flash = pdTICKS_TO_MS(xTaskGetTickCount());
     arg->rocket_data.fsm_state.update(FSMData{FSMState::STATE_SAFE, 0});
+    BufferedSensorData<KalmanData, 16> fsm_kalman_buffer;
     while (true)
     {
+        
         FSMData current_state_data = arg->rocket_data.fsm_state.getRecentUnsync();
         StateEstimate state_estimate(arg->rocket_data);
         CommandFlags &telemetry_commands = arg->rocket_data.command_flags;
-        KalmanData kfd = arg->rocket_data.kalman.getRecentUnsync();
+        fsm_kalman_buffer.update(arg->rocket_data.kalman.getRecent());
+        KalmanStateEstimate kalman_state(fsm_kalman_buffer);
+
         double current_time = pdTICKS_TO_MS(xTaskGetTickCount());
         const FSMConfiguration& fsm_cfg = arg->fsm.get_cfg();
-
+        
         FSMState current_state = current_state_data.state;
 
         bool last_lockin_state = fsm.get_cur_state_lockin();
 
-        FSMTickData tick_data = {current_state_data, telemetry_commands, state_estimate, kfd, fsm_cfg, current_time};
+        FSMTickData tick_data = {current_state_data, telemetry_commands, state_estimate, kalman_state, fsm_cfg, current_time};
         
         FSMData next_state = fsm.tick_fsm(tick_data);
 

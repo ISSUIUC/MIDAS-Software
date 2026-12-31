@@ -33,9 +33,12 @@ struct Velocity {
     float vx = 0;
     float vy = 0;
     float vz = 0;
-
-    float get_speed() {
+    float get_speed() const {
         return sqrt(vx * vx + vy * vy + vz * vz);
+    }
+    
+    float get_vertical_speed() const {
+        return vx; 
     }
 };
 

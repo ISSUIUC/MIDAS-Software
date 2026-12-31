@@ -10,6 +10,9 @@ struct RocketData;
 struct CommandFlags;
 struct KalmanData;
 
+template<typename S, size_t count>
+struct BufferedSensorData;
+
 /**
  * @struct StateEstimate
  *
@@ -23,17 +26,33 @@ struct StateEstimate {
 
     explicit StateEstimate(RocketData& state);
 
+
 #ifdef FSM_SIMULATOR
     StateEstimate(double alt, double accel, double jrk, double vspd)
         : altitude(alt), acceleration(accel), jerk(jrk), vertical_speed(vspd) {}
 #endif
 };
 
+
+struct KalmanStateEstimate {
+    double altitude;
+    double vertical_speed;
+
+    explicit KalmanStateEstimate(BufferedSensorData<KalmanData, 16>& kalman);
+
+#ifdef FSM_SIMULATOR
+    KalmanStateEstimate(double alt, double vspd)
+        : altitude(alt), vertical_speed(vspd) {}
+#endif
+
+};
+
+
 struct FSMTickData {
     FSMData& cur_state;
     CommandFlags& commands;
     const StateEstimate& state_estimate;
-    const KalmanData& kf_data;
+    const KalmanStateEstimate& kalman_state;
     const FSMConfiguration& fsm_config;
     const double cur_time;
 };

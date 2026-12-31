@@ -63,6 +63,9 @@ double sensor_average(BufferedSensorData<T, count>& sensor, double (* get_item)(
     return sum / count;
 }
 
+
+
+
 /**
  * @brief Helper to calculate the derivative over a buffered sensor data
  *
@@ -114,6 +117,20 @@ StateEstimate::StateEstimate(RocketData& state) {
         return (double) data.altitude;
     });
 }
+
+KalmanStateEstimate::KalmanStateEstimate(
+    BufferedSensorData<KalmanData, 16>& kalman) {
+
+    altitude = sensor_average<KalmanData, 16>(kalman, [](KalmanData& data) {
+        return (double) data.position.px;
+    });
+
+    vertical_speed = sensor_average<KalmanData, 16>(kalman, [](KalmanData& data) {
+        return (double) data.velocity.get_vertical_speed();
+    });
+}
+
+
 #endif
 
 bool FSM::set_cfg(const FSMConfiguration& new_cfg) {
@@ -137,12 +154,13 @@ bool FSM::set_cfg(const FSMConfiguration& new_cfg) {
 */
 FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
     double current_time = fsm_data.cur_time;
-    FSMData& state_data = fsm_data.cur_state;
-    FSMState& state = state_data.state;
+    FSMData& state_data = fsm_data.cur_state; // current state 
+    FSMState& state = state_data.state;// current state 
     uint8_t& current_motor = state_data.current_motor;
     CommandFlags& commands = fsm_data.commands;
-    const StateEstimate& state_estimate = fsm_data.state_estimate;
+    const StateEstimate& sensor_state_estimate = fsm_data.state_estimate; // from barometer/coarse approx
     const FSMConfiguration& config = fsm_data.fsm_config;
+    const KalmanStateEstimate& kalman_state = fsm_data.kalman_state;
 
     switch(state) {
         case FSMState::STATE_SAFE:
@@ -201,7 +219,7 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
             }
 
             // once a significant amount of acceleration is detected change states
-            if (state_estimate.acceleration > fsms_boost_xl) {
+            if (sensor_state_estimate.acceleration > fsms_boost_xl) {
                 launch_time = current_time;                    // Record launch time
                 time_entered_cur_state = current_time;         // Record time for false boost detect
                 commands.FSM_should_set_cam_feed_cam1 = true;  // Set camera to side cam
@@ -214,7 +232,7 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
             // -- BEGIN FALSE MOTOR DETECTION --
             if(!cur_state_lockin && (current_time - time_entered_cur_state) < fsms_boost_lockin_t) {
                 // The state has not been locked in yet, so we should check if we still meet the conditions
-                if(state_estimate.acceleration < fsms_boost_xl) {
+                if(sensor_state_estimate.acceleration < fsms_boost_xl) {
                     state = (current_motor == 0) ? FSMState::STATE_ARMED : FSMState::STATE_COAST;
                     time_entered_cur_state = current_time;
                     break;
@@ -229,7 +247,7 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
 
 
             // Burnout detection
-            if (state_estimate.acceleration < fsms_burnout_xl) {
+            if (sensor_state_estimate.acceleration < fsms_burnout_xl) {
                 time_entered_cur_state = current_time;
                 state = FSMState::STATE_COAST;
                 cur_state_lockin = false; // Reset "state lock in" flag for false burnout detection
@@ -241,7 +259,7 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
             // -- BEGIN FALSE BURNOUT DETECTION --
             if(!cur_state_lockin && (current_time - time_entered_cur_state) < fsms_burnout_lockin_t) {
                 // The state has not been locked in yet, so we should check if we still meet the conditions
-                if(state_estimate.acceleration >= fsms_burnout_xl) {
+                if(sensor_state_estimate.acceleration >= fsms_burnout_xl) {
                     state = FSMState::STATE_BOOST;
                     // Note: We do not reset the "time since entering current state" timer, as we're assuming we're still in the previous boost phase.
                     cur_state_lockin = true; // We are going back to a previously "locked-in" state.
@@ -254,7 +272,7 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
 
             // -- BEGIN NEXT STAGE IGNITION DETECT --
             // After burnout is confirmed, check for another motor ignition (multistage)
-            if(cur_state_lockin && state_estimate.acceleration > fsms_boost_xl) {
+            if(cur_state_lockin && sensor_state_estimate.acceleration > fsms_boost_xl) {
                 time_entered_cur_state = current_time;
                 cur_state_lockin = false;
                 apogee_detect_start = 0; // Reset apogee detection
@@ -265,10 +283,10 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
 
             // -- BEGIN APOGEE DETECT --
             // Condition 1: Vertical speed low
-            bool apog_detect_low_speed = (state_estimate.vertical_speed <= fsms_apogee_detect_spd);
+            bool apog_detect_low_speed = (kalman_state.vertical_speed <= fsms_apogee_detect_spd); // swapped to KF vel
 
             // Condition 2: Cruise lockout
-            bool apog_detect_cruise_lockout = (!config.thresholds.cruise_lockout_en || state_estimate.vertical_speed <= fsms_cruise_lockout_spd);
+            bool apog_detect_cruise_lockout = (!config.thresholds.cruise_lockout_en || kalman_state.vertical_speed <= fsms_cruise_lockout_spd); 
             // Note: This evaluates to TRUE (no lockout) if the lockout is disabled, OR if the condition is met
 
             // Condition 3: Enough time has passed since launch
@@ -301,14 +319,14 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
             // Simple: If we hit the main threshold, deploy main.
             // Make sure to respect the MAIN_LOCKOUT_T rule.
 
-            if(state_estimate.altitude <= config.thresholds.main_alt && (current_time - time_entered_cur_state) > fsms_main_lockout_t) {
+            if(kalman_state.altitude <= config.thresholds.main_alt && (current_time - time_entered_cur_state) > fsms_main_lockout_t) { // kf position in meters 
                 time_entered_cur_state = current_time;
                 state = FSMState::STATE_MAIN;
             }
             break;
 
         case FSMState::STATE_MAIN: {
-            bool landed_speed = (abs(state_estimate.vertical_speed) <= fsms_landed_detect_spd);
+            bool landed_speed = (abs(kalman_state.vertical_speed) <= fsms_landed_detect_spd); // kf_data_velocity.get_vertical_speed() is always signed  
             bool landed_lockout_passed = (current_time - apogee_time) > fsms_landed_t_lockout;
 
             if (landed_speed && landed_lockout_passed) {
@@ -350,7 +368,7 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
             }
 
             // If we still detect falling movement, go back to MAIN.
-            if (abs(state_estimate.vertical_speed) > fsms_landed_detect_spd) {
+            if (abs(kalman_state.vertical_speed) > fsms_landed_detect_spd) {
                 state = FSMState::STATE_MAIN;
                 time_entered_cur_state = current_time;
             }
