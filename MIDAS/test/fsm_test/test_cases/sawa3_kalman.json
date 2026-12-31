@@ -1,7 +1,7 @@
 {
   "name": "Sawa III Kalman",
   "description": "Kalman test flight on SAWA III",
-  "input_csv": "../data/sawaiii_MIDAS.csv",
+  "input_csv": "../data/Ashley_fsm.csv",
   "cfg": [
     "initial_state=2",
     "main_alt=320",

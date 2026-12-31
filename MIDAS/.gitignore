@@ -8,3 +8,4 @@
 *.bin
 *.pyc
 /test/fsm_test/output/*
+/test/fsm_test/data/*

@@ -72,7 +72,7 @@ class MidasFormat(FlightFormat):
     }
 
     FSM_COLUMN = ".fsm"
-    START_STATE = 3
+    START_STATE = 2
 
     def required_columns(self):
         return [*self.COLUMNS.values(), self.FSM_COLUMN]

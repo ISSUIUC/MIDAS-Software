@@ -200,8 +200,8 @@ int main(int argc, char** argv) {
         double tilt_deg = 0.0;
         try { tilt_deg = row["tilt_deg"].get<double>(); } catch (...) {}
 
-        // Kalman setup
-        float dt = timestamp_ms - last_timestamp;
+        // kalman fix for time 
+        float dt = (timestamp_ms - last_timestamp) / 1000.0f;
         last_timestamp = timestamp_ms;
 
         Barometer barometer(0.0, 0, (float)b_altitude_m);
