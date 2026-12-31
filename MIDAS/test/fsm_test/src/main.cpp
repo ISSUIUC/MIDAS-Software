@@ -228,7 +228,6 @@ int main(int argc, char** argv) {
         kf_data = ekf.getState();
 
         StateEstimate estimate(b_altitude_m, accel_x_g, 0.0, kf_data.velocity.vx);
-        // StateEstimate estimate(kf_data.position.px, accel_x_g, 0.0, kf_data.velocity.vx);
 
         FSMTickData tick_data = {
             .cur_state = state_data,

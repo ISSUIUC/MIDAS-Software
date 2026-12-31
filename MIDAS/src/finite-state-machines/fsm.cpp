@@ -143,6 +143,7 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
     CommandFlags& commands = fsm_data.commands;
     const StateEstimate& state_estimate = fsm_data.state_estimate;
     const FSMConfiguration& config = fsm_data.fsm_config;
+    const KalmanData& kf_data = fsm_data.kf_data;
 
     switch(state) {
         case FSMState::STATE_SAFE:
@@ -301,7 +302,7 @@ FSMData FSM::tick_fsm(FSMTickData& fsm_data) {
             // Simple: If we hit the main threshold, deploy main.
             // Make sure to respect the MAIN_LOCKOUT_T rule.
 
-            if(state_estimate.altitude <= config.thresholds.main_alt && (current_time - time_entered_cur_state) > fsms_main_lockout_t) {
+            if(kf_data.position.px <= config.thresholds.main_alt && (current_time - time_entered_cur_state) > fsms_main_lockout_t) {
                 time_entered_cur_state = current_time;
                 state = FSMState::STATE_MAIN;
             }
