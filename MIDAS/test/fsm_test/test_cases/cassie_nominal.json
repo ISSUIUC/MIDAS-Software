@@ -1,7 +1,7 @@
 {
   "name": "Cassie Nominal",
   "description": "Nominal Cassie flight",
-  "input_csv": "../data/cassie_telemega.csv",
+  "input_csv": "../data/cassie.csv",
   "cfg": [
     "initial_state=2",
     "main_alt=800",

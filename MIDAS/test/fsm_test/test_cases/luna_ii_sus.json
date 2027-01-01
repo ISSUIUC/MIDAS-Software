@@ -1,0 +1,30 @@
+{
+  "name": "LUNA II Sustainer",
+  "description": "LUNA II Nominal",
+  "input_csv": "../data/LUNA_II_SUS_fsm.csv",
+  "cfg": [
+    "initial_state=2",
+    "main_alt=555",
+    "cruise_lockout_en=false",
+    "pyro_fire_t=100",
+    "apog_launch_t_gt=-1",
+    "pyro_0=enable=true,fsm_trigger=5,max_tilt=-1,after_motor=0,launch_t_gt=12000,launch_t_lt=-1,vx_min=-1,vx_max=-1,delay=0",
+    "pyro_1=enable=true,fsm_trigger=6,max_tilt=-1,after_motor=0,launch_t_gt=-1,launch_t_lt=-1,vx_min=-1,vx_max=-1,delay=0",
+    "pyro_2=enable=false",
+    "pyro_3=enable=true,fsm_trigger=4,max_tilt=22.5,after_motor=0,launch_t_gt=3000,launch_t_lt=-1,vx_min=-1,vx_max=-1,delay=2850"
+  ],
+  "transitions": [
+    {"state":"BOOST","time_ms":4997,"tolerance_ms":500},
+    {"state":"COAST","time_ms":7696,"tolerance_ms":500},
+    {"state":"BOOST","time_ms":13200,"tolerance_ms":500},
+    {"state":"COAST","time_ms":15700,"tolerance_ms":500},
+    {"state":"DROGUE","time_ms":33550,"tolerance_ms":2000},
+    {"state":"MAIN","time_ms":190965,"tolerance_ms":2000},
+    {"state":"LANDED","time_ms":211914,"tolerance_ms":5000}
+  ],
+  "pyro_fires": [
+    {"channel":3,"time_ms":10895,"tolerance_ms":500},
+    {"channel":0,"time_ms":33610,"tolerance_ms":2000},
+    {"channel":1,"time_ms":191020,"tolerance_ms":2000}
+  ]
+}
